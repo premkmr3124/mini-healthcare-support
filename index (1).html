@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareConnect — Healthcare Support</title>
+    <meta name="description"
+        content="Submit patient support requests and get instant help with the CareConnect AI assistant.">
+    <link rel="stylesheet" href="style (1).css">
+</head>
+
+<body>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <div class="badge">🏥 Healthcare Support Platform</div>
+        <h1>Welcome to <span>CareConnect</span></h1>
+        <p>Submit a patient support request and get instant AI-powered assistance.</p>
+    </header>
+
+    <div class="container">
+
+        <!-- FORM CARD -->
+        <div class="card">
+            <div class="card-icon blue">🩺</div>
+            <h1>Patient Support</h1>
+            <p class="subtitle">Fill in patient details to submit a request</p>
+
+            <form id="supportForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Patient Name</label>
+                        <input type="text" id="name" placeholder="e.g. John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" placeholder="e.g. 35" min="1" max="120" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact">Contact Number</label>
+                    <input type="text" id="contact" placeholder="e.g. +91 98765 43210" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="issue">Issue Type</label>
+                    <select id="issue" required>
+                        <option value="">Select an issue type…</option>
+                        <option>Medical Help</option>
+                        <option>Mental Health</option>
+                        <option>Medicine Support</option>
+                        <option>Emergency</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" placeholder="Describe the patient's condition or request…"
+                        required></textarea>
+                </div>
+
+                <button type="submit">Submit Request →</button>
+            </form>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div style="display:flex; flex-direction:column; gap:24px;">
+
+            <!-- SUMMARY CARD -->
+            <div class="card result-card">
+                <div class="card-icon green">📄</div>
+                <h2>Auto-Generated Summary</h2>
+                <p id="summary">Submit the form above to see a patient summary here.</p>
+            </div>
+
+            <!-- RECENT REPORTS CARD -->
+            <div class="card result-card">
+                <div class="card-icon amber">🕒</div>
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2px;">
+                    <h2>Recent Reports</h2>
+                    <button id="clearReportsBtn" type="button" title="Clear all reports">🗑 Clear</button>
+                </div>
+                <ul id="recentReports"></ul>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CHATBOT TOGGLE -->
+    <div id="chatbot-toggle" title="Open Support Bot">💬</div>
+
+    <!-- CHATBOT POPUP -->
+    <div id="chatbot-popup">
+        <div class="chat-header">
+            <div class="chat-avatar">🤖</div>
+            <div class="chat-header-info">
+                <div class="bot-name">CareBot Assistant</div>
+                <div class="bot-status">
+                    <span class="bot-status-dot"></span>
+                    Online · Ready to help
+                </div>
+            </div>
+            <div id="close-chat" title="Close">✕</div>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+            <div class="message bot">
+                <div class="msg-avatar">🤖</div>
+                <div class="bubble">
+                    Hello! 👋 I'm CareBot, your healthcare support assistant.<br><br>
+                    You can ask me about:<br>
+                    • Medical help &amp; treatment<br>
+                    • Mental health support<br>
+                    • Emergency assistance<br>
+                    • Medicine support
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="userInput" placeholder="Ask me anything…" autocomplete="off">
+            <button type="button" onclick="sendMessage()" title="Send">➤</button>
+        </div>
+    </div>
+
+    <!-- SUCCESS POPUP -->
+    <div id="success-overlay">
+        <div class="success-popup">
+            <div class="success-icon">✔</div>
+            <h3>Request Submitted!</h3>
+            <p>Your support request has been saved successfully.</p>
+        </div>
+    </div>
+
+    <script src="script (1).js"></script>
+</body>
+
+</html>
