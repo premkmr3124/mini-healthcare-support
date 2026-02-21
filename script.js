@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const overlay = document.getElementById("success-overlay");
 
     if (form) {
-        form.addEventListener("submit", function (e) {
+        form.addEventListener("submit", async function (e) {
             e.preventDefault();
 
             const name = document.getElementById("name").value;
@@ -25,17 +25,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
             document.getElementById("summary").textContent = summary;
 
-            /* ---------- SAVE REPORT ---------- */
-            const reports = JSON.parse(localStorage.getItem("reports")) || [];
-
-            reports.unshift({
-                text: summary,
-                time: new Date().toLocaleString()
-            });
-
-            if (reports.length > 5) reports.pop();
-
-            localStorage.setItem("reports", JSON.stringify(reports));
+            /* ---------- SAVE REPORT (MongoDB) ---------- */
+            try {
+                await fetch("/api/reports", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        text: summary,
+                        time: new Date().toLocaleString()
+                    })
+                });
+            } catch (err) {
+                console.error("Failed to save report:", err);
+            }
             renderReports();
 
             /* ---------- SHOW SUCCESS POPUP ---------- */
@@ -127,14 +129,21 @@ document.addEventListener("DOMContentLoaded", function () {
         if (el) el.remove();
     }
 
-    function renderReports() {
+    async function renderReports() {
         const list = document.getElementById("recentReports");
         if (!list) return;
 
-        const reports = JSON.parse(localStorage.getItem("reports")) || [];
+        let reports = [];
+        try {
+            const res = await fetch("/api/reports");
+            reports = await res.json();
+        } catch (err) {
+            console.error("Failed to load reports:", err);
+        }
+
         list.innerHTML = "";
 
-        if (reports.length === 0) {
+        if (!Array.isArray(reports) || reports.length === 0) {
             const li = document.createElement("li");
             li.style.cssText = "color:#94a3b8;font-size:13px;padding:10px 0;border:none";
             li.textContent = "No reports yet. Submit a request to get started.";
@@ -159,8 +168,12 @@ document.addEventListener("DOMContentLoaded", function () {
     ====================== */
     const clearBtn = document.getElementById("clearReportsBtn");
     if (clearBtn) {
-        clearBtn.addEventListener("click", () => {
-            localStorage.removeItem("reports");
+        clearBtn.addEventListener("click", async () => {
+            try {
+                await fetch("/api/reports", { method: "DELETE" });
+            } catch (err) {
+                console.error("Failed to clear reports:", err);
+            }
             renderReports();
 
             // Brief visual feedback
